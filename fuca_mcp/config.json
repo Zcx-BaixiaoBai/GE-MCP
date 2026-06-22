@@ -1,0 +1,8 @@
+{
+  "base_url": "https://aiot-fuca.com",
+  "username": "group_admin@GEIG",
+  "password": "admin123",
+  "tenant_id": "1033",
+  "tenant_name": "南京金鹰世界",
+  "token_ttl_hours": 8
+}

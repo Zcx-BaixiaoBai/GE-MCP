@@ -1,0 +1,196 @@
+{
+  "system": "瑞信电表系统 (智慧预付费管控系统)",
+  "base_url": "http://netge.czrxdzonline.cn",
+  "auth": {
+    "login": "POST /api/basic/users/login",
+    "token_type": "Authorization: Bearer {token}",
+    "token_header": "Authorization",
+    "token_prefix": "Bearer ",
+    "rsa_encrypt": true,
+    "rsa_public_key": "MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDBX6ofbahoCvHPv7GNORBfghGbyGExwqJaHHc6BzbDj5vUz94DNKHRggqiBnpW43ks/47kZP1i0Yk1ar1lSZUZTr4POgoHM3s8UfxnQ/0190lmonMeULAHjH+tV3ry+rVMJTKpQdiSMpMvK070rP6iD3z7QWcNMYOpZtLVUE5c1QIDAQAB"
+  },
+  "modules": {
+    "基础数据管理": {
+      "prefix": "basic/",
+      "apis": [
+        {"method": "CRUD", "path": "basic/buildings", "desc": "建筑管理"},
+        {"method": "GET", "path": "basic/buildings/query", "desc": "建筑查询"},
+        {"method": "CRUD", "path": "basic/rooms", "desc": "房间管理"},
+        {"method": "GET", "path": "basic/rooms/query", "desc": "房间查询"},
+        {"method": "GET", "path": "basic/rooms/queryextend", "desc": "房间扩展查询"},
+        {"method": "GET", "path": "basic/rooms/queryidentity", "desc": "房间身份标识查询"},
+        {"method": "PUT", "path": "basic/rooms/updateidentity", "desc": "更新房间身份"},
+        {"method": "PUT", "path": "basic/rooms/changedevice", "desc": "更换房间设备"},
+        {"method": "PUT", "path": "basic/rooms/processabnormal", "desc": "处理房间异常"},
+        {"method": "PUT", "path": "basic/rooms/batchupdate", "desc": "批量更新房间"},
+        {"method": "CRUD", "path": "basic/identities", "desc": "身份/标签管理"},
+        {"method": "GET", "path": "basic/identities/query", "desc": "身份查询"},
+        {"method": "GET", "path": "basic/identities/querydetail", "desc": "身份详情"},
+        {"method": "GET", "path": "basic/identities/detail", "desc": "带关联更新的身份详情"},
+        {"method": "CRUD", "path": "basic/users", "desc": "用户管理"},
+        {"method": "POST", "path": "basic/users/login", "desc": "用户登录"},
+        {"method": "GET", "path": "basic/users/query", "desc": "用户查询"},
+        {"method": "GET", "path": "basic/users/detail", "desc": "用户详情"},
+        {"method": "GET", "path": "basic/users/center", "desc": "个人中心"},
+        {"method": "GET", "path": "basic/users/menus", "desc": "用户菜单"},
+        {"method": "GET", "path": "basic/users/buildingrooms", "desc": "用户建筑房间权限"},
+        {"method": "POST", "path": "basic/users/modify/pass", "desc": "修改密码"},
+        {"method": "POST", "path": "basic/users/sso", "desc": "单点登录"},
+        {"method": "CRUD", "path": "basic/roles", "desc": "角色管理"},
+        {"method": "GET", "path": "basic/roles/query", "desc": "角色查询"},
+        {"method": "GET", "path": "basic/roles/level", "desc": "角色等级"},
+        {"method": "GET", "path": "basic/roles/menu", "desc": "角色菜单权限"},
+        {"method": "CRUD", "path": "basic/menus", "desc": "菜单管理"},
+        {"method": "GET", "path": "basic/menus/query", "desc": "菜单查询"},
+        {"method": "CRUD", "path": "basic/configs", "desc": "系统配置"},
+        {"method": "GET", "path": "basic/configs/query", "desc": "配置查询"},
+        {"method": "CRUD", "path": "basic/dictionary", "desc": "数据字典"},
+        {"method": "GET", "path": "basic/dictionary/dictype", "desc": "字典类型"},
+        {"method": "CRUD", "path": "basic/prices", "desc": "电价/定价方案 (含分回路/复费率/计划生效4种模式)"},
+        {"method": "GET", "path": "basic/prices/query", "desc": "定价查询", "schema": {"electricmode": {"1":"普通单价计费","3":"分回路计费","4":"复费率计费","5":"计划生效计费"}}},
+        {"method": "GET", "path": "basic/meters/query/switchStatus", "desc": "电表开关状态"},
+        {"method": "GET", "path": "base/withholding", "desc": "代扣配置"}
+      ]
+    },
+    "预付费核心": {
+      "prefix": "prepay/",
+      "apis": [
+        {"method": "GET", "path": "prepay/workbench/query", "desc": "工作台主数据查询(7896条)"},
+        {"method": "CRUD", "path": "prepay/charge", "desc": "充值/购电"},
+        {"method": "GET", "path": "prepay/charge/query", "desc": "充值记录查询"},
+        {"method": "GET", "path": "prepay/charge/query/total", "desc": "充值统计"},
+        {"method": "GET", "path": "prepay/charge/query/totals", "desc": "充值合计"},
+        {"method": "GET", "path": "prepay/charge/query/bill", "desc": "充值账单"},
+        {"method": "GET", "path": "prepay/used/query", "desc": "用能明细"},
+        {"method": "GET", "path": "prepay/used/query/total", "desc": "用能总量统计"},
+        {"method": "GET", "path": "prepay/used/query/totalextend1", "desc": "用能扩展统计1"},
+        {"method": "GET", "path": "prepay/used/query/meterused", "desc": "电表用能"},
+        {"method": "GET", "path": "prepay/devicetree/cascadetotalused", "desc": "设备树级联用能"},
+        {"method": "POST", "path": "prepay/clear", "desc": "清零操作"},
+        {"method": "GET", "path": "prepay/clear/query", "desc": "清零记录查询"},
+        {"method": "GET", "path": "prepay/clear/query/preview", "desc": "清零预览"},
+        {"method": "CRUD", "path": "prepay/blackout/query", "desc": "断电记录查询"},
+        {"method": "GET", "path": "prepay/blackout/eventtypelist", "desc": "断电事件类型"},
+        {"method": "GET", "path": "prepay/warning/query", "desc": "预警记录查询"},
+        {"method": "GET", "path": "prepay/warning/query/realtime", "desc": "实时预警查询"},
+        {"method": "GET", "path": "prepay/log/query", "desc": "日志查询"},
+        {"method": "GET", "path": "prepay/log/query/type", "desc": "日志类型"},
+        {"method": "CRUD", "path": "prepay/resettle", "desc": "结算"},
+        {"method": "GET", "path": "prepay/resettle/detail", "desc": "结算明细"},
+        {"method": "GET", "path": "prepay/resettle/preview", "desc": "结算预览"},
+        {"method": "GET", "path": "prepay/resettle/progress", "desc": "结算进度"},
+        {"method": "GET", "path": "prepay/resettle/adjustmentbill", "desc": "结算调整单"},
+        {"method": "CRUD", "path": "prepay/subsidy", "desc": "补助管理"},
+        {"method": "GET", "path": "prepay/subsidy/query", "desc": "补助记录查询"},
+        {"method": "GET", "path": "prepay/subsidy/query/preview", "desc": "补助预览"},
+        {"method": "CRUD", "path": "prepay/apportion", "desc": "分摊管理"},
+        {"method": "GET", "path": "prepay/apportion/queryconfig", "desc": "分摊配置查询"},
+        {"method": "GET", "path": "prepay/apportion/queryused", "desc": "分摊用能查询"},
+        {"method": "CRUD", "path": "prepay/capacityprice", "desc": "容需量价格"},
+        {"method": "GET", "path": "prepay/correctdata/bigdata", "desc": "数据修正-大数据"},
+        {"method": "GET", "path": "prepay/correctdata/archiving", "desc": "数据修正-归档"},
+        {"method": "GET", "path": "prepay/correctdata/recorrectbalance", "desc": "重新修正余额"},
+        {"method": "GET", "path": "prepay/custom/usedquery", "desc": "自定义用能查询"},
+        {"method": "GET", "path": "prepay/financial/roommonthbalance", "desc": "财务-房间月度余额"},
+        {"method": "GET", "path": "prepay/financial/roomquarterbalance", "desc": "财务-房间季度余额"}
+      ]
+    },
+    "设备信号管理": {
+      "prefix": "signal/",
+      "apis": [
+        {"method": "CRUD", "path": "signal/device", "desc": "设备管理"},
+        {"method": "GET", "path": "signal/device/list", "desc": "设备列表"},
+        {"method": "GET", "path": "signal/device/query", "desc": "设备查询"},
+        {"method": "GET", "path": "signal/device/commstatuslist", "desc": "设备通信状态列表"},
+        {"method": "GET", "path": "signal/device/maxinc", "desc": "设备最大增量"},
+        {"method": "GET", "path": "signal/device/loopcontrol", "desc": "回路控制"},
+        {"method": "GET", "path": "signal/device/loopcontrolstatistics", "desc": "回路控制统计"},
+        {"method": "CRUD", "path": "signal/gateway", "desc": "网关管理"},
+        {"method": "GET", "path": "signal/gateway/query", "desc": "网关查询"},
+        {"method": "GET", "path": "signal/gateway/list", "desc": "网关列表"},
+        {"method": "GET", "path": "signal/gateway/ping", "desc": "网关Ping测试"},
+        {"method": "GET", "path": "signal/gateway/policy", "desc": "网关策略"},
+        {"method": "GET", "path": "signal/gateway/time/list", "desc": "网关上数时间列表"},
+        {"method": "GET", "path": "signal/gateway/time/control", "desc": "网关上数时间控制"},
+        {"method": "GET", "path": "signal/gateway/maxinc", "desc": "网关最大增量"},
+        {"method": "CRUD", "path": "signal/policy", "desc": "策略管理"},
+        {"method": "GET", "path": "signal/policy/query", "desc": "策略查询"},
+        {"method": "GET", "path": "signal/policy/list", "desc": "策略列表"},
+        {"method": "GET", "path": "signal/policy/tree", "desc": "策略树"},
+        {"method": "CRUD", "path": "signal/product", "desc": "产品管理"},
+        {"method": "GET", "path": "signal/product/tree", "desc": "产品树"},
+        {"method": "GET", "path": "signal/task", "desc": "任务管理"},
+        {"method": "GET", "path": "signal/task/query", "desc": "任务查询"},
+        {"method": "GET", "path": "signal/task/list", "desc": "任务列表"},
+        {"method": "GET", "path": "signal/temperature", "desc": "温度信号"},
+        {"method": "GET", "path": "signal/temperature/query", "desc": "温度查询"},
+        {"method": "GET", "path": "signal/temperature/select", "desc": "温度选择"},
+        {"method": "GET", "path": "signal/temperature/avg", "desc": "平均温度"},
+        {"method": "GET", "path": "signal/wavelength", "desc": "波长信号"},
+        {"method": "GET", "path": "signal/wavelength/query", "desc": "波长查询"},
+        {"method": "GET", "path": "signal/wavelength/select", "desc": "波长选择"},
+        {"method": "GET", "path": "signal/wavelength/avg", "desc": "平均波长"},
+        {"method": "GET", "path": "signal/ac/wgmqtt/node/id", "desc": "空调MQTT节点ID"},
+        {"method": "GET", "path": "signal/gateway/workmode", "desc": "网关工作模式"},
+        {"method": "GET", "path": "signal/gateway/addset", "desc": "网关附加设置"},
+        {"method": "GET", "path": "signal/gateway/open/close", "desc": "网关开关"},
+        {"method": "GET", "path": "signal/gateway/upgrade", "desc": "网关升级"},
+        {"method": "GET", "path": "signal/gateway/upgrade/list", "desc": "网关升级列表"}
+      ]
+    },
+    "能源管理": {
+      "prefix": "energy/",
+      "apis": [
+        {"method": "GET", "path": "energy/analoginfo", "desc": "模拟量信息"},
+        {"method": "GET", "path": "energy/analogrecord/history", "desc": "模拟量历史记录"},
+        {"method": "GET", "path": "energy/atom/tree", "desc": "能源原子树"}
+      ]
+    },
+    "大屏展示": {
+      "prefix": "common/bigscreen/",
+      "apis": [
+        {"method": "GET", "path": "common/bigscreen/hardware", "desc": "大屏硬件组成"},
+        {"method": "GET", "path": "common/bigscreen/used/chainused", "desc": "大屏链式用能"},
+        {"method": "GET", "path": "common/bigscreen/used/dayused", "desc": "大屏日用能"},
+        {"method": "GET", "path": "common/bigscreen/used/energyitemused", "desc": "大屏分项用能"},
+        {"method": "GET", "path": "common/bigscreen/used/hourused", "desc": "大屏时用能"},
+        {"method": "GET", "path": "common/bigscreen/used/topused", "desc": "大屏TOP用能"},
+        {"method": "GET", "path": "common/bigscreen/warning", "desc": "大屏预警"},
+        {"method": "GET", "path": "common/bigscreen/warning/forewarning", "desc": "大屏预警-预警告警"}
+      ]
+    },
+    "公共模块": {
+      "prefix": "common/",
+      "apis": [
+        {"method": "GET", "path": "common/license", "desc": "系统授权"},
+        {"method": "CRUD", "path": "common/autosubsidy/config", "desc": "自动补助配置"},
+        {"method": "CRUD", "path": "common/autosubsidy/policy", "desc": "自动补助策略"}
+      ]
+    },
+    "系统API": {
+      "prefix": "api/",
+      "apis": [
+        {"method": "POST", "path": "api/code/resetEmail", "desc": "重置邮箱"},
+        {"method": "PUT", "path": "api/users/updateEmail", "desc": "更新邮箱"},
+        {"method": "CRUD", "path": "api/ebmsReportClean", "desc": "EBMS报表清理"}
+      ]
+    },
+    "消息": {
+      "prefix": "message/",
+      "apis": [
+        {"method": "GET", "path": "message/main", "desc": "消息主页"}
+      ]
+    },
+    "微信充电站": {
+      "prefix": "wechat/",
+      "apis": [
+        {"method": "GET", "path": "wechat/chargingstation", "desc": "微信充电站"}
+      ]
+    }
+  },
+  "known_response_format": {
+    "login_success": {"status": 1, "data": {"token": "string", "exprtime": "datetime"}},
+    "list_query": {"data": {"list": [...]}},
+    "workbench": {"data": {"list": [...]}, "total": 7896}
+  }
+}

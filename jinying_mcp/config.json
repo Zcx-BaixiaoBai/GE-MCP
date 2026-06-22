@@ -1,0 +1,7 @@
+{
+    "_comment": "金鹰安全管理系统 MCP 配置文件",
+    "_hint": "修改 username 和 password 为你的账号密码",
+    "base_url": "http://safety.jinying.com:18181",
+    "username": "ceshi2",
+    "password": "123456"
+}

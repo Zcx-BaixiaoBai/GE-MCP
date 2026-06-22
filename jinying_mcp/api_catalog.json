@@ -1,0 +1,43 @@
+{
+  "system": "金鹰物业安全管理系统",
+  "url": "http://safety.jinying.com:18181",
+  "framework": "Snowy 1.8",
+  "auth": {"type": "Bearer", "source": "localStorage pro__Access-Token"},
+  "modules": {
+    "安全管控": {
+      "工作台": {"route":"/workplace","apis":{"getWorkplacePlans":"GET /api/planOwn/mainPage","getPlanStats":"GET /api/planOwn/planData","getFixList":"GET /api/fix/work/list","getNotices":"GET /api/sysNotice/received","getWeather":"GET /api/safety/weather/now","getDeviceStats":"GET /api/device/statistics/total"}},
+      "通知公告": {"route":"/noticeReceived","apis":{"getNotices":"GET /api/sysNotice/received"}},
+      "文档发布": {"route":"/ledger/publish","apis":{"list":"GET /api/safetyLedgerPublish/page","add":"POST /api/safetyLedgerPublish/add","edit":"POST /api/safetyLedgerPublish/edit","del":"POST /api/safetyLedgerPublish/delete","down":"GET /api/safetyLedgerPublish/down"}},
+      "文档评审": {"route":"/ledger/audit","apis":{"list":"GET /api/safetyLedgerAudit/page","audit":"POST /api/safetyLedgerAudit/audit"}},
+      "消防档案": {"route":"/ledger/file","apis":{"tree":"GET /api/safetyFireFile/tree","list":"GET /api/safetyFireFile/page","detail":"GET /api/safetyFireFile/detail","del":"POST /api/safetyFireFile/delete"}},
+      "品控任务": {"route":"/quality/task","apis":{"list":"GET /api/quality/task/page","import":"POST /api/quality/task/importExcel"}},
+      "我的计划": {"route":"/plan/own","apis":{"list":"GET /api/planOwn/page","detail":"GET /api/planOwn/detail","search":"GET /api/planOwn/search","upload":"POST /api/planOwn/upload"}},
+      "油烟清洗计划": {"route":"/plan/plan:yyqx:page","apis":{"list":"GET /api/plan/yyqx/page"}},
+      "隐患整改": {"route":"/risk/fix","apis":{"list":"GET /api/fix/page","detail":"GET /api/fix/detail","add":"POST /api/fix/add","submit":"POST /api/fix/fix"}},
+      "隐患核查": {"route":"/risk/audit","apis":{"list":"GET /api/audit/page","detail":"GET /api/audit/detail","audit":"POST /api/audit/audit"}},
+      "隐患查询": {"route":"/risk/all","apis":{"list":"GET /api/allRisk/page","stats":"GET /api/allRisk/statistics","indexStats":"POST /api/allRisk/index/statistics","import":"POST /api/allRisk/import"}},
+      "隐患名称": {"route":"/safety/risk/name","apis":{"list":"GET /api/safety/risk/name/page","all":"GET /api/safety/risk/name/list","add":"POST /api/safety/risk/name/add","edit":"POST /api/safety/risk/name/edit"}},
+      "安全事故": {"route":"/safety/accident/secure","apis":{"list":"GET /api/safety/accident/page","detail":"GET /api/safety/accident/detail","levels":"GET /api/safety/accident/level"}},
+      "优秀案例": {"route":"/safety/accident/case","apis":{"list":"GET /api/safety/accident/case/page"}},
+      "天气预警": {"route":"/safety/weather/warning","apis":{"list":"GET /api/safety/weather/page","now":"GET /api/safety/weather/now","detail":"GET /api/safety/weather/detail"}},
+      "安全自评": {"route":"/assessment/own","apis":{"list":"GET /api/assessment/page","titles":"GET /api/assessment/examTitle","save":"POST /api/assessment/save","submit":"POST /api/assessment/submit"}},
+      "值班查岗": {"route":"/guard/duty","apis":{"list":"GET /api/guard/page","review":"POST /api/guard/reportReview"}},
+      "培训课件": {"route":"/safety/train_v2/courseware","apis":{"list":"GET /api/v2/safety/train/courseware/page","types":"GET /api/v2/safety/train/courseware/type/list"}},
+      "维保任务": {"route":"/maintain/task","apis":{"list":"GET /api/maintainTask/page","year":"GET /api/maintainTask/checkYear","stats":"GET /api/maintainTask/maintainTaskData","detail":"GET /api/maintainTask/taskDetail","add":"POST /api/maintainTask/addTask"}},
+      "维保模式": {"route":"/maintain/model","apis":{"list":"GET /api/maintainModel/page","check":"POST /api/maintainModel/checkModel"}},
+      "作业区域": {"route":"/safety/work/area","apis":{"list":"GET /api/safety/work/area/page","add":"POST /api/safety/work/area/add","edit":"POST /api/safety/work/area/edit","del":"POST /api/safety/work/area/delete"}},
+      "作业票": {"route":"/safety/work/ticket","apis":{"list":"GET /api/safety/work/ticket/page","detail":"GET /api/safety/work/ticket/detail","flow":"POST /api/safety/work/ticket/flow"}}
+    },
+    "系统应用": {
+      "组织架构": {"route":"/org","apis":{"tree":"GET /api/sysOrg/tree","list":"GET /api/sysOrg/page","all":"GET /api/sysOrg/list","users":"GET /api/sysUser/page","positions":"GET /api/sysPos/page","updatePwd":"POST /api/sysUser/updatePwd","dictTypes":"GET /api/sysDictType/dropDown","areaLinkage":"GET /api/sysArea/linkage"}}
+    },
+    "设备监测": {
+      "消防水压设置": {"route":"/device/threshold","apis":{"list":"GET /api/device/data/water/getDetailList","get":"GET /api/device/data/water/getThreshold"}},
+      "设备点位": {"route":"/device/point","apis":{"list":"GET /api/device/point/fire/page","detail":"GET /api/device/point/fire/detail","edit":"POST /api/device/point/fire/edit","del":"POST /api/device/point/fire/delete","export":"GET /api/device/point/fire/export"}},
+      "火灾报警监测": {"route":"/device/fire","apis":{"list":"GET /api/device/data/fire/page"}},
+      "消防水监测": {"route":"/device/water","apis":{"list":"GET /api/device/data/water/page"}},
+      "火灾报警": {"route":"/device/burn","apis":{"list":"GET /api/alarm/warning/fire/pressure/page"}},
+      "消防水压报警": {"route":"/device/alarm","apis":{"list":"GET /api/alarm/warning/water/pressure/page"}}
+    }
+  }
+}
