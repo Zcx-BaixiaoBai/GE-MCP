@@ -16,8 +16,8 @@ python server.py
 ```json
 {
   "base_url": "https://aiot-fuca.com",
-  "username": "group_admin@GEIG",
-  "password": "admin123",
+  "username": "你的账号",
+  "password": "你的密码",
   "tenant_id": "1033",
   "tenant_name": "南京金鹰世界",
   "token_ttl_hours": 8

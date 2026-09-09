@@ -131,8 +131,8 @@ Agent: → realtime_data(devid="085202104252643")
 ```
 configure(
     accounts_json='[
-        {"project":"芜湖国际","account":"金鹰物业集团","password":"cs123456"},
-        {"project":"苏州","account":"苏州高新金鹰","password":"cs123456"}
+        {"project":"项目A","account":"账号A","password":"密码A"},
+        {"project":"项目B","account":"账号B","password":"密码B"}
     ]',
     mqtt_server="comm.sd123iot.com"
 )

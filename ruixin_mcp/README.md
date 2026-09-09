@@ -76,8 +76,8 @@ playwright install chromium
 ```json
 {
   "base_url": "http://netge.czrxdzonline.cn",
-  "username": "张宸熙",
-  "password": "zcx@123456"
+  "username": "你的账号",
+  "password": "你的密码"
 }
 ```
 
@@ -110,8 +110,8 @@ python server.py
 | 变量名 | 说明 | 示例 |
 |--------|------|------|
 | `RX_BASE_URL` | 服务器地址 | `http://netge.czrxdzonline.cn` |
-| `RX_USERNAME` | 登录账号 | `张宸熙` |
-| `RX_PASSWORD` | 登录密码 | `zcx@123456` |
+| `RX_USERNAME` | 登录账号 | `你的账号` |
+| `RX_PASSWORD` | 登录密码 | `你的密码` |
 
 ### Token 缓存
 
@@ -176,7 +176,7 @@ configure(base_url="http://192.168.1.100:8080")
 
 ```python
 get_status()
-# 返回: '{"connected": true, "username": "张宸熙", ...}'
+# 返回: '{"connected": true, "username": "你的账号", ...}'
 ```
 
 ---

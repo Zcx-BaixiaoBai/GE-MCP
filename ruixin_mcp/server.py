@@ -314,8 +314,8 @@ def configure(
     配置瑞信电表 MCP 连接参数。
 
     Args:
-        username: 登录用户名 (如 "张宸熙")
-        password: 登录密码 (如 "zcx@123456")
+        username: 登录用户名 (如 "你的账号")
+        password: 登录密码 (如 "你的密码")
         token: 手动设置的 token (临时跳过登录)
         base_url: 服务器地址 (默认 http://netge.czrxdzonline.cn)
     """

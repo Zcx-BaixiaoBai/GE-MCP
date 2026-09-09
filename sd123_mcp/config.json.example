@@ -1,0 +1,9 @@
+{
+  "_comment": "水电物联网平台 MCP 配置（复制为 config.json 后填写；config.json 已 gitignore，账号密码永不入库）",
+  "base_url": "https://cloud.sd123iot.com:8443/usrCloud",
+  "mqtt_server": "comm.sd123iot.com",
+  "mqtt_port": 443,
+  "accounts": [
+    {"project": "项目名", "account": "登录账号", "password": "密码"}
+  ]
+}

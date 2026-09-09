@@ -13,6 +13,7 @@ venv/
 **/token_cache.json
 **/token_*.json
 **/ruixin_token.json
+**/config.json
 **/__pycache__/
 
 # OS

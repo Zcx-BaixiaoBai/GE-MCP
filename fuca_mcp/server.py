@@ -20,8 +20,8 @@ TOKEN_FILE = os.path.join(CONFIG_DIR, "token_cache.json")
 
 DEFAULT_CONFIG = {
     "base_url": "https://aiot-fuca.com",
-    "username": "group_admin@GEIG",
-    "password": "admin123",
+    "username": "",   # 凭据放本地 config.json（已 gitignore），不入库
+    "password": "",
     "tenant_id": "1033",
     "tenant_name": "南京金鹰世界",
     "token_ttl_hours": 8,

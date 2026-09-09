@@ -154,7 +154,7 @@ Agent: → list_data(module="fix", filters="riskStatus=待整改&orgName=安保�
 配置连接参数。
 
 ```
-configure(username="ceshi2", password="123456")
+configure(username="你的账号", password="你的密码")
 configure(token="eyJhbG...", base_url="http://192.168.1.100:18181")
 ```
 

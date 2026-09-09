@@ -1,0 +1,7 @@
+{
+    "_comment": "金鹰安全管理系统 MCP 配置文件（复制为 config.json 后填写；config.json 已 gitignore）",
+    "_hint": "修改 username 和 password 为你的账号密码",
+    "base_url": "http://safety.jinying.com:18181",
+    "username": "你的账号",
+    "password": "你的密码"
+}
