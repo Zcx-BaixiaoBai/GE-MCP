@@ -127,7 +127,7 @@ Agent: → prepay_charge_query('{"room":"101","StartTime":"2026-06-03","EndTime"
 配置连接参数。
 
 ```
-configure(username="张宸熙", password="zcx@123456")
+configure(username="你的账号", password="你的密码")
 configure(token="eyJhbG...", base_url="http://192.168.1.100:8080")
 ```
 

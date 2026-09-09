@@ -143,8 +143,8 @@ python server.py
 **使用示例：**
 
 ```python
-# 设置账号密码
-configure(username="张宸熙", password="zcx@123456")
+# 设置账号密码（凭据请勿写入代码/文档，运行时输入）
+configure(username="你的账号", password="你的密码")
 
 # 手动设置 token（跳过登录）
 configure(token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...")
